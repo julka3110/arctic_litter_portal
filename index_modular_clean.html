@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Arctic Litter Portal</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+    <link rel = "stylesheet" href = "style.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    
+
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>Arctic Litter Portal</h1>
+        </header>
+
+        <div class="top-section">   
+            <div id="map"></div>
+            <div id="wastePerCountrySection">
+            <h2>Waste by Country</h2>
+            <div class="country-filters-row">
+                <select id="yearFilterWastePerCountry" class="chartFilter">
+                    <option value="">All years</option>
+                </select>
+                <select id="sourceFilterWastePerCountry" class="chartFilter">
+                    <option value="">All sources</option>
+                </select>
+            </div>
+            <select id="categoryFilterWastePerCountry" class="chartFilter">
+                <option value="">All categories</option>
+            </select>
+            
+            <div class="wastePerCountryContainer">
+                <canvas id="wastePerCountry"></canvas>
+            </div>
+            </div>
+
+            <div id="wastePerMaterialSection">
+            <h2>Waste by Material</h2>
+            <div class="material-filters-row">
+                <select id="yearFilterWastePerMaterial" class="chartFilter">
+                    <option value="">All years</option>
+                </select>
+                <select id="sourceFilterWastePerMaterial" class="chartFilter">
+                    <option value="">All sources</option>
+                </select>
+                <select id="countryFilterWastePerMaterial" class="chartFilter">
+                    <option value="">All countries</option>
+                </select>
+            </div>
+            <div class="material-bbox-row">
+                <div class="chartCheckboxWrap">
+                    <input type="checkbox" id="bboxFilterWastePerMaterial" class="chartCheckbox">
+                    <label for="bboxFilterWastePerMaterial" class="chartCheckboxLabel">Filter by Map View</label>
+                </div>
+            </div>
+            <div class="wastePerMaterialContainer">
+                <canvas id="wastePerMaterial"></canvas>
+            </div>
+            </div>
+        </div>
+
+        <div id="survey-sidebar" class="side-panel">
+
+    <div class="sidebar-top">
+        <button id="close-sidebar-btn" onclick="closeSidebar()">✕</button>
+    </div>
+
+    <div id="survey-sidebar-content"></div>
+
+</div>
+
+        <div id="table-section">
+            <h2>Surveys</h2>
+            <div id="table-filters">
+                <select id="sourceFilterTable" class="chartFilter">
+                    <option value="">All sources</option>
+                </select>
+                <select id="countryFilterTable" class="chartFilter">
+                <option value="">All countries</option>
+                </select>
+                <div class="chartCheckboxWrap">
+                    <input type="checkbox" id="bboxFilterTable" class="chartCheckbox">
+                    <label for="bboxFilterTable" class="chartCheckboxLabel">Filter by Map View</label>
+                </div>
+                <input type="text" id="filterSurveyName" placeholder="Survey Name...">
+                <input type="text" id="filterDate" placeholder="Date...">
+                <input type="text" id="filterAdminUnit" placeholder="Local Admin Unit...">
+                <input type="text" id="filterGeoname" placeholder="Nearest Geographic Feature...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Survey Name</th>
+                        <th>Date</th>
+                        <th>Country</th>
+                        <th>Local Admin Unit</th>
+                        <th>Nearest Geographic Feature</th>
+                        <th>Distance (m)</th>
+                        <th>Total Number of Items</th>
+                        <th>Plastic and Eps Pieces (> 2.5 cm)</th>
+                        <th>Plastic and Eps Pieces (0.5 - 2.5 cm)</th>
+                        <th>Drinks bottles, Containers and Drums</th>
+                        <th>Food Package and Assorted Jugs and Containers</th>
+                        <th>Caps/Lids</th>
+                        <th>Cigarettes and Buds</th>
+                        <th>Cigarette Lighters</th>
+                        <th>Other Tobacco Products</th>
+                        <th>4/6 Pack Yokes</th>
+                        <th>Plastic Bags</th>
+                        <th>Plastic Rope, String, Small Nets</th>
+                        <th>Floats, Buoys, Fishing Lures and Lines</th>
+                        <th>Disposable Tableware</th>
+                        <th>Ballons</th>
+                        <th>Personal Care Products</th>
+                        <th>Other Plastic Items</th>
+                        <th>Aluminum/Tin Cans</th>
+                        <th>Aerosol/Spray Cans</th>
+                        <th>Other Metal</th>
+                        <th>Glass Bottles</th>
+                        <th>Other Glass</th>
+                        <th>Gloves</th>
+                        <th>Tires and Belts</th>
+                        <th>Other Rubber</th>
+                        <th>Cardboard Cartons</th>
+                        <th>Other Paper and Cardboard</th>
+                        <th>Paper Bags</th>
+                        <th>Processed wood</th>
+                        <th>Clothing and shoes</th>
+                        <th>Other Textiles</th>
+                        <th>Construction Materials</th>
+                        <th>Electronic Waste</th>
+                        <th>Other</th>
+                    </tr>
+                </thead>
+                <tbody id="survey-table-body">
+                </tbody>
+            </table>
+
+            <div class="pagination-container">
+                <button id="prev-btn" onclick="prevPage()">Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-btn" onclick="nextPage()">Next</button>
+            </div>
+        </div>
+
+        
+        
+
+                <div class="total-waste-row">
+        <div id="wasteByCategorySection">
+            <h2>Total Waste</h2>
+            <div class="wrapping-filters-row">
+                <select id="yearFilterWasteByCategory" class="chartFilter">
+                    <option value="">All years</option>
+                </select>
+                <select id="sourceFilterWasteByCategory" class="chartFilter">
+                    <option value="">All sources</option>
+                </select>
+                <select id="countryFilterWasteByCategory" class="chartFilter">
+                    <option value="">All countries</option>
+                    </select>
+                <div class="chartCheckboxWrap">
+                        <input type="checkbox" id="bboxFilterWasteByCategory" class="chartCheckbox">
+                        <label for="bboxFilterWasteByCategory" class="chartCheckboxLabel">Filter by Map View</label>
+                    </div>
+                </div>
+            <div class="wasteByCategoryContainer">
+                <canvas id="wasteByCategory"></canvas>
+            </div>
+        </div>
+        </div>
+
+        <div class="yearly-row">
+        <div id="wastePerYearSection">
+                <h2>Waste by Year</h2>
+                <div class="yearly-filters-row">
+                    <select id="categoryFilterWastePerYear" class="chartFilter">
+                    <option value="">All categories</option>
+                    </select>
+                    <select id="sourceFilterWastePerYear" class="chartFilter">
+                    <option value="">All sources</option>
+                    </select>
+                    <select id="countryFilterWastePerYear" class="chartFilter">
+                    <option value="">All countries</option>
+                    </select>
+                    <div class="chartCheckboxWrap">
+                        <input type="checkbox" id="bboxFilterWastePerYear" class="chartCheckbox">
+                        <label for="bboxFilterWastePerYear" class="chartCheckboxLabel">Filter by Map View</label>
+                    </div>
+                </div>
+                <div class="wastePerYearContainer">
+                    <canvas id="wastePerYearChart"></canvas>
+                </div>
+            </div>
+            <div id="surveysPerYearSection">
+                <h2>Surveys by Year</h2>
+                <div class="yearly-filters-row">
+                    <select id="categoryFilterSurveysPerYear" class="chartFilter">
+                    <option value="">All categories</option>
+                    </select>
+                    <select id="sourceFilterSurveysPerYear" class="chartFilter">
+                    <option value="">All sources</option>
+                    </select>
+                    <select id="countryFilterSurveysPerYear" class="chartFilter">
+                    <option value="">All countries</option>
+                    </select>
+                    <div class="chartCheckboxWrap">
+                        <input type="checkbox" id="bboxFilterSurveysPerYear" class="chartCheckbox">
+                        <label for="bboxFilterSurveysPerYear" class="chartCheckboxLabel">Filter by Map View</label>
+                    </div>
+                </div>
+                <div class="surveysPerYearContainer">
+                    <canvas id="surveysPerYearChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div id="wastePerSurveySection">
+            <h2>Waste per Survey</h2>
+            <div class="wrapping-filters-row">
+                <select id="yearFilterWastePerSurvey" class="chartFilter">
+                    <option value="">All years</option>
+                </select>
+                <select id="categoryFilterWastePerSurvey" class="chartFilter">
+                    <option value="">All categories</option>
+                </select>
+                <select id="sourceFilterWastePerSurvey" class="chartFilter">
+                    <option value="">All sources</option>
+                </select>
+                <select id="countryFilterWastePerSurvey" class="chartFilter">
+                    <option value="">All countries</option>
+                    </select>
+                <select id="scaleTypeWastePerSurvey" class="chartFilter">
+                    <option value="linear">Linear Scale</option>
+                    <option value="logarithmic">Logarithmic Scale</option>
+                </select>
+                <div class="chartCheckboxWrap">
+                        <input type="checkbox" id="bboxFilterWastePerSurvey" class="chartCheckbox">
+                        <label for="bboxFilterWastePerSurvey" class="chartCheckboxLabel">Filter by Map View</label>
+                    </div>
+                </div>
+            <div class="wastePerSurveyContainer">
+                <canvas id="wastePerSurveyChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js_modular_clean/01-core-map-data.js"></script>
+    <script src="js_modular_clean/02-table.js"></script>
+    <script src="js_modular_clean/03-sidebar.js"></script>
+    <script src="js_modular_clean/04-charts.js"></script>
+    <script src="js_modular_clean/04.1-components-config.js"></script>
+    <script src="js_modular_clean/05-filters.js"></script>
+    <script src="js_modular_clean/06-admin-units.js"></script>
+    <script src="js_modular_clean/07-init.js"></script>
+</body>
+</html>

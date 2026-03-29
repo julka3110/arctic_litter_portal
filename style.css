@@ -1,0 +1,932 @@
+body {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #f8f8f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-container {
+    display: block;
+    height: auto;
+    margin-top: 0px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1920px;
+    padding-bottom: 20px;
+}
+
+header {
+    background-color: white;
+    color: #041537;
+    margin-top: 0px;
+    padding: 10px 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+ 
+
+.top-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr) minmax(280px, 1fr);
+    grid-auto-rows: 390px;
+    gap: 10px;
+    align-items: stretch;
+    margin: 10px;
+}
+
+#map {
+    height: 100%;
+    margin: 0;
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#map .geoname-label {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    font-size: 10px;
+    font-weight: 600;
+    color: #0f766e;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 118, 110, 0.3);
+    border-radius: 6px;
+    padding: 2px 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+#map.show-geoname-labels .geoname-label {
+    opacity: 1;
+}
+
+#map .admin-unit-label {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    font-size: 10px;
+    font-weight: 600;
+    color: #af890d;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(175, 137, 13, 0.3);
+    border-radius: 6px;
+    padding: 2px 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+#map.show-admin-unit-labels .admin-unit-label {
+    opacity: 1;
+}
+
+.layer-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 6px;
+}
+
+.layer-legend-symbol {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    vertical-align: middle;
+}
+
+.layer-symbol-osm {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #cdecc3 0%, #8ccf84 55%, #69a7ff 100%);
+    border: 1px solid #8abf88;
+}
+
+.layer-symbol-esri {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #2f2f38 0%, #595d63 55%, #8f9aa2 100%);
+    border: 1px solid #656a71;
+}
+
+.layer-symbol-surveys-points {
+    background: #041537;
+    border: 1px solid #041537;
+}
+
+.layer-symbol-surveys-areas {
+    border-radius: 2px;
+    background: rgba(246, 5, 29, 0.25);
+    border: 2px solid #f6051d;
+}
+
+.layer-symbol-geonames {
+    background: #0f766e;
+    border: 1px solid #0f766e;
+}
+
+.layer-symbol-surveys-heat {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #38bdf8 0%, #22c55e 45%, #f59e0b 70%, #ef4444 100%);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.layer-legend-item-heat {
+    align-items: flex-start;
+    margin-left: 0;
+}
+
+.layer-legend-heat-content {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.layer-legend-title {
+    line-height: 1.2;
+}
+
+.heatmap-legend-swatches {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.heatmap-legend-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #444;
+    line-height: 1;
+}
+
+.heatmap-legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    flex: 0 0 auto;
+}
+
+.heatmap-legend-color-0 {
+    background: #0000aa;
+}
+
+.heatmap-legend-color-25 {
+    background: #00bfff;
+}
+
+.heatmap-legend-color-50 {
+    background: #00ff00;
+}
+
+.heatmap-legend-color-75 {
+    background: #ffff00;
+}
+
+.heatmap-legend-color-100 {
+    background: #ff0000;
+}
+
+.geoname-point-icon {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0f766e;
+    border: 1px solid #0f766e;
+    box-sizing: border-box;
+}
+
+#wastePerYearSection {
+    min-height: 450px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#wastePerYearSection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+}
+
+.wastePerYearContainer {
+    position: relative;
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 280px;
+    height: auto;
+    width: 100%;
+    
+}
+
+#surveysPerYearSection {
+    min-height: 450px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background-color: white;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+#surveysPerYearSection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+}
+
+.surveysPerYearContainer {
+    position: relative;
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 280px;
+    height: auto;
+    width: 100%;
+    
+}
+
+#wastePerYearSection .yearly-filters-row,
+#surveysPerYearSection .yearly-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 10px 8px;
+}
+
+#wastePerYearSection .yearly-filters-row .chartFilter,
+#surveysPerYearSection .yearly-filters-row .chartFilter,
+#wastePerYearSection .yearly-filters-row .chartCheckboxWrap,
+#surveysPerYearSection .yearly-filters-row .chartCheckboxWrap {
+    margin: 0;
+}
+
+#wasteByCategorySection .wrapping-filters-row,
+#wastePerSurveySection .wrapping-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 10px 8px;
+}
+
+#wasteByCategorySection .wrapping-filters-row .chartFilter,
+#wastePerSurveySection .wrapping-filters-row .chartFilter,
+#wasteByCategorySection .wrapping-filters-row .chartCheckboxWrap,
+#wastePerSurveySection .wrapping-filters-row .chartCheckboxWrap {
+    margin: 0;
+}
+
+#table-section {
+    /* width: 100%; */
+    margin: 20px 10px;
+    overflow-x: auto;
+
+    border-radius: 15px;
+    background-color: white;
+
+    border: 1px solid #eaeaea;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    
+
+}
+
+
+#table-section h2 {
+    margin: 0;
+    padding: 5px 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+}
+
+/* Zmieniony selektor: dotyczy TYLKO pól tekstowych */
+#table-filters input[type="text"] {
+    /* Zmieniamy z 0 0 260px na coś węższego i elastycznego. 
+       0 1 150px pozwala polom mieć 150px, ale mogą się skurczyć, jeśli zabraknie miejsca. */
+    min-width: 200px;
+    
+    padding: 10px 12px;
+    font-size: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background-color: white;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#table-filters input[type="text"]:focus {
+    outline: none;
+    border-color: #041537;
+    box-shadow: 0 4px 12px rgba(4, 21, 55, 0.15);
+    background-color: #f9fafb;
+}
+
+#table-filters input[type="text"]::placeholder {
+    color: #999;
+}
+
+
+
+table {
+    margin: 0px 10px 5px;
+    min-width: 5000px; /* min szerokosc kolumn */
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 15px;
+    overflow:hidden;
+    font-size: 12px;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    
+
+}
+
+
+
+th {
+    background-color: #fafafa;
+    color: #333;
+
+    font-weight: 600;
+    text-align: left;
+
+    padding: 2px 10px;
+
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    border-bottom: 1px solid #e6e6e6;
+    border-radius: 0;
+}
+
+/* =========================
+   CELLS
+   ========================= */
+
+td {
+    padding: 2px 10px;
+    color: #444;
+
+
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* =========================
+   ROW EFFECTS
+   ========================= */
+
+tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+tbody tr:hover {
+    background-color: #f7f9fc;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   PAGINATION
+   ========================= */
+
+.pagination-container {
+    padding: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    border-top: 1px solid #f0f0f0;
+}
+
+.pagination-container button {
+    padding: 8px 16px;
+
+    background-color: white;
+    color: #041537;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.pagination-container button:hover {
+    background-color: #f3f6fb;
+}
+
+.pagination-container button:disabled {
+    background-color: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+
+.total-waste-row {
+    margin: 20px 10px 0;
+}
+
+.yearly-row {
+    margin: 20px 10px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#wasteByCategorySection,
+#wastePerCountrySection,
+#wastePerMaterialSection,
+#wastePerSurveySection {
+    margin: 0;
+    padding: 0px 10px;
+    width: auto;
+    background-color: white;
+    border: 1px solid #eaeaea;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    box-sizing: border-box;
+}
+
+#wasteByCategorySection {
+    min-height: 460px;
+}
+
+
+#wasteByCategorySection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+    
+}
+
+.wasteByCategoryContainer {
+    position: relative;
+    margin: auto;
+    height: 400px; /* Zwiększamy wysokość, żeby pomieścić 30 słupków */
+    
+}
+
+
+#wastePerCountrySection {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#wastePerCountrySection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+    
+}
+
+.wastePerCountryContainer {
+    position: relative;
+    margin: auto;
+    flex: 1 1 auto;
+    min-height: 230px;
+    height: auto;
+    width: 100%;
+}
+
+#wastePerCountrySection .country-filters-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 10px 8px;
+}
+
+#wastePerCountrySection .country-filters-row .chartFilter {
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#wastePerMaterialSection {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#wastePerMaterialSection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+    
+}
+
+.wastePerMaterialContainer {
+    position: relative;
+    margin: auto;
+    flex: 1 1 auto;
+    min-height: 230px;
+    height: auto;
+    width: 100%;
+}
+
+#wastePerMaterialSection .material-filters-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 10px 8px;
+}
+
+#wastePerMaterialSection .material-filters-row .chartFilter {
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#wastePerMaterialSection .material-bbox-row {
+    margin: 0 10px 8px;
+}
+
+#wastePerMaterialSection .material-bbox-row .chartCheckboxWrap {
+    margin: 0;
+}
+
+#wastePerSurveySection {
+    margin: 20px 10px 0;
+    min-height: 500px;
+}
+
+
+#wastePerSurveySection h2 {
+    margin: 0;
+    padding: 5px 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #041537;
+
+    
+}
+
+.wastePerSurveyContainer {
+    position: relative;
+    margin: auto;
+    height: 450px;
+}
+
+@media (max-width: 1400px) {
+    .top-section {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #map {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 1200px) {
+    .yearly-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .top-section {
+        grid-template-columns: 1fr;
+        grid-auto-rows: minmax(320px, auto);
+    }
+
+    #wastePerCountrySection .country-filters-row {
+        grid-template-columns: 1fr;
+    }
+
+    #wastePerMaterialSection .material-filters-row {
+        grid-template-columns: 1fr;
+    }
+
+    #wastePerYearSection,
+    #surveysPerYearSection {
+        min-height: 360px;
+    }
+
+    #wastePerYearSection .yearly-filters-row,
+    #surveysPerYearSection .yearly-filters-row {
+        gap: 6px;
+    }
+
+    #wasteByCategorySection .wrapping-filters-row,
+    #wastePerSurveySection .wrapping-filters-row {
+        gap: 6px;
+    }
+
+    .wastePerSurveyContainer {
+        height: 380px;
+    }
+}
+
+.chartFilter {
+    margin: 0 10px 8px;
+    padding: 4px 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #041537;
+    box-sizing: border-box;
+}
+
+
+
+#table-filters input[type="text"] {
+    width: 220px;
+    
+    
+}
+
+.chartCheckboxWrap {
+    margin: 0 10px 8px;
+    padding: 4px 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #041537;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.chartCheckboxWrap:hover {
+    background-color: #f3f6fb;
+    border-color: #d9e1ec;
+}
+
+.chartCheckbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid #b8c4d6;
+    border-radius: 4px;
+    background-color: #fff;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.chartCheckbox::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    transform: scale(0);
+    transition: transform 0.12s ease-in-out;
+    background: #041537;
+}
+
+.chartCheckbox:checked {
+    border-color: #041537;
+}
+
+.chartCheckbox:checked::before {
+    transform: scale(1);
+}
+
+.chartCheckbox:focus-visible {
+    outline: 2px solid #73b0d8;
+    outline-offset: 2px;
+}
+
+.chartCheckboxLabel {
+    font-size: 13px;
+    color: #041537;
+    cursor: pointer;
+    user-select: none;
+}
+
+.popup-btn {
+    margin: 10px 0px 10px; 
+    padding: 5px 10px; 
+    
+    cursor: pointer;
+    background-color: white;
+    /* color: #041537; */
+
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+                   
+}
+
+.popup-btn:hover {
+    background-color: #f3f6fb;
+}
+
+
+#survey-sidebar {
+    position: fixed;
+    top: 0;
+    right: -30%;
+    width: 30%;
+    height: 100%;
+    background-color: white;
+    border-left: 1px solid #eaeaea;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.08);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    box-sizing: border-box;
+    border-radius: 15px;
+}
+
+/* Sidebar widoczny */
+#survey-sidebar.open {
+    right: 0;
+}
+
+
+#close-sidebar-btn {
+    align-self: flex-start; /* przyklejony do lewej */
+    padding: 5px 10px;
+    background-color: #e5e5e5;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#close-sidebar-btn:hover {
+    background-color: #d4d4d4;
+}
+
+/* Zawartość scrollowalna */
+#survey-sidebar-content {
+    flex: 1 1 auto;        /* zajmuje całą dostępną przestrzeń */
+    margin-top: 10px;
+    overflow: auto;        /* scroll pojawi się jeśli treść jest za wysoka */
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #eaeaea;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-radius: 15px;
+
+    font-size:12px;
+}
+
+.category-label {
+    font-size: 10px;
+    font-weight: normal; 
+}
+
+
+
+/* PANEL */
+
+.side-panel{
+  width:340px;
+  background:white;
+  border-left:1px solid #e5e5e5;
+  height:100vh;
+  overflow-y:auto;
+  padding:24px;
+  box-sizing:border-box;
+}
+
+/* HEADER */
+
+.panel-header h2{
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.meta{
+  font-size:10px;
+  color:#555;
+}
+
+.meta span{
+  color:#888;
+}
+
+/* SEKCJE */
+
+.panel-section{
+    margin-top:10px;
+    background:#ffffff;
+    border:1px solid #e5e5e5;
+    border-radius:8px;
+    padding:14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.panel-section h3{
+  font-size:10px;
+  margin-bottom:12px;
+}
+
+/* BOX ZE ZRODLA */
+
+.source-box{
+    background:#ffffff;
+  border-radius:8px;
+  padding:14px;
+}
+
+.source-row{
+  font-size:10px;
+  padding:2px 0;
+  
+}
+
+/* WYNIKI */
+
+.waste-row{
+  margin-bottom:18px;
+}
+
+.waste-header{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.value{
+  font-weight:600;
+}
+
+/* BAR */
+
+.bar{
+  width:100%;
+  height:6px;
+  background:#e6e6e6;
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.bar div{
+  height:100%;
+    background:#041537;
+  border-radius:3px;
+}
