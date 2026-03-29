@@ -193,15 +193,15 @@ function createSurveyPointLayer(features) {
     const grouped = {}; // Tutaj będziemy grupować ankiety z tych samych miejsc
 
     // KROK A: Przechodzimy przez dane i grupujemy je po współrzędnych
-    L.geoJSON(features).eachLayer(geoLayer => {
+    L.geoJSON(features).eachLayer(feature => {
         // jeśli to poligon, weź jego środek (getBounds().getCenter()). Jeśli punkt, weź jego koordynaty (getLatLng()).
-        const center = geoLayer.getBounds ? geoLayer.getBounds().getCenter() : geoLayer.getLatLng();
+        const center = feature.getBounds ? feature.getBounds().getCenter() : feature.getLatLng();
         
         // Zaokrąglamy koordynaty, by stworzyć "klucz" (np. "73.12345,-50.12345")
         const coordKey = `${center.lat.toFixed(5)},${center.lng.toFixed(5)}`;
 
         if (!grouped[coordKey]) grouped[coordKey] = { center, surveys: [] };
-        grouped[coordKey].surveys.push(geoLayer.feature.properties);
+        grouped[coordKey].surveys.push(feature.feature.properties);
     });
 
     // KROK B: Tworzymy kropki dla każdej zebranych grup
