@@ -63,9 +63,14 @@ function buildSourceDataHtml(survey) {
 	return htmlContent;
 }
 
-function buildWasteRowsHtml(sourceCategories) {
+function buildWasteSectionHtml(sourceCategories) {
 	if (!sourceCategories || sourceCategories.length === 0) {
-		return '<p>No waste data available</p>';
+		return `
+<div class="panel-section">
+	<h3>Found Waste Items by Source Category</h3>
+	<p>No waste data available</p>
+</div>
+`;
 	}
 
 	const sortedCategories = [...sourceCategories].sort((a, b) => b.item_count - a.item_count);
@@ -87,14 +92,10 @@ function buildWasteRowsHtml(sourceCategories) {
 		`;
 	});
 
-	return rowsHtml;
-}
-
-function buildWasteSectionHtml(sourceCategories) {
 	return `
 <div class="panel-section">
 	<h3>Found Waste Items by Source Category</h3>
-	${buildWasteRowsHtml(sourceCategories)}
+	${rowsHtml}
 </div>
 `;
 }
