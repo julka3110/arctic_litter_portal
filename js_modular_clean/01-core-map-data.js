@@ -229,7 +229,7 @@ function createSurveyPointLayer(features) {
                     <b>${s.survey_name}</b><br>
                     Date: ${s.survey_date}<br>
                     Total Items: ${s.total}<br>
-                    <button class="popup-btn" id="tableBtn_${s.survey_id}">Show Table</button>
+                    <button class="popup-btn" id="tableBtn_${s.survey_id}">Show in Table</button>
                     <button class="popup-btn" id="detailsBtn_${s.survey_id}">Show Details</button>
                 </li><hr>`;
         });

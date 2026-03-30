@@ -193,10 +193,6 @@ async function showSurveyinTable(surveyId) {
 	if (!row) return;
 
 	const originalBgColor = row.style.backgroundColor;
-	row.scrollIntoView({
-		behavior: 'smooth',
-		block: 'center'
-	});
 	row.style.backgroundColor = '#ffeb3b';
 
 	setTimeout(() => {
