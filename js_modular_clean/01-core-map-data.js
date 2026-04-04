@@ -35,7 +35,7 @@ const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 });
 
 const esriLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community'
+    attribution: 'Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
 });
 
 const baseMaps = {
