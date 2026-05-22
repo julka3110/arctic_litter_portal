@@ -44,6 +44,14 @@ const MATERIAL_LABELS = {
     'material_other': 'Other'
 };
 
+const TOTAL_WASTE_COLOR_PALETTE = [
+	'#E6194B', '#3CB44B', '#FFE119', '#0082C8', '#F58231', '#911EB4', '#46F0F0', '#F032E6',
+	'#D2F53C', '#FABEBE', '#008080', '#E6BEFF', '#AA6E28', '#FFFAC8', '#800000', '#AAFFC3',
+	'#808000', '#FFD8B1', '#000080', '#808080', '#1B9E77', '#D95F02', '#7570B3', '#E7298A',
+	'#66A61E', '#E6AB02', '#A6761D', '#666666', '#A6CEE3', '#B2DF8A', '#FB9A99', '#FDBF6F',
+	'#CAB2D6', '#6A3D9A', '#B15928', '#17BECF', '#BCBD22', '#7F7F7F', '#FF1493', '#00CED1'
+];
+
 let wasteByCategoryChartInstance;
 let wastePerCountryChartInstance;
 let wastePerYearChartInstance;
@@ -75,8 +83,11 @@ function wasteByCategoryChart(features) {
     // 4. Bierzemy gotowe, ładne etykiety prosto ze słownika
     const labels = keys.map(key => CATEGORY_LABELS[key]);
     const values = keys.map(key => sum[key]);
+	const barColors = keys.map((_, index) => TOTAL_WASTE_COLOR_PALETTE[index % TOTAL_WASTE_COLOR_PALETTE.length]);
 
 	const ctx = document.getElementById('wasteByCategory').getContext('2d');
+	const scaleSelect = document.getElementById('scaleTypeWasteByCategory');
+	const selectedScale = scaleSelect ? scaleSelect.value : 'linear';
 
 	if (wasteByCategoryChartInstance) {
 		wasteByCategoryChartInstance.destroy();
@@ -89,8 +100,8 @@ function wasteByCategoryChart(features) {
 			datasets: [{
 				label: 'Waste Items',
 				data: values,
-				backgroundColor: '#041537',
-				borderColor: '#041537',
+				backgroundColor: barColors,
+				borderColor: barColors,
 				borderWidth: 1
 			}]
 		},
@@ -105,6 +116,7 @@ function wasteByCategoryChart(features) {
 			},
 			scales: {
 				y: {
+					type: selectedScale,
 					beginAtZero: true,
 					title: {
 						display: true,
@@ -114,6 +126,16 @@ function wasteByCategoryChart(features) {
 			}
 		}
 	});
+
+	if (scaleSelect && !scaleSelect.dataset.boundWasteByCategory) {
+		scaleSelect.addEventListener('change', () => {
+			if (wasteByCategoryChartInstance) {
+				wasteByCategoryChartInstance.options.scales.y.type = scaleSelect.value;
+				wasteByCategoryChartInstance.update();
+			}
+		});
+		scaleSelect.dataset.boundWasteByCategory = 'true';
+	}
 }
 
 function wastePerYearChart(features) {
