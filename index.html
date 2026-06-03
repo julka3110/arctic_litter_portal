@@ -179,6 +179,10 @@
                 <select id="countryFilterWasteByCategory" class="chartFilter">
                     <option value="">All countries</option>
                     </select>
+                <select id="scaleTypeWasteByCategory" class="chartFilter">
+                    <option value="linear">Linear Scale</option>
+                    <option value="logarithmic">Logarithmic Scale</option>
+                </select>
                 <div class="chartCheckboxWrap">
                         <input type="checkbox" id="bboxFilterWasteByCategory" class="chartCheckbox">
                         <label for="bboxFilterWasteByCategory" class="chartCheckboxLabel">Filter by Map View</label>
@@ -268,13 +272,13 @@
 
     </div>
 
-    <script src="js_modular_clean/01-core-map-data.js"></script>
-    <script src="js_modular_clean/02-table.js"></script>
-    <script src="js_modular_clean/03-sidebar.js"></script>
-    <script src="js_modular_clean/04-charts.js"></script>
-    <script src="js_modular_clean/04.1-components-config.js"></script>
-    <script src="js_modular_clean/05-filters.js"></script>
-    <script src="js_modular_clean/06-admin-units.js"></script>
-    <script src="js_modular_clean/07-init.js"></script>
+    <script src="core-map-data.js"></script>
+    <script src="table.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="charts.js"></script>
+    <script src="components-config.js"></script>
+    <script src="filters.js"></script>
+    <script src="admin-units.js"></script>
+    <script src="init.js"></script>
 </body>
 </html>
